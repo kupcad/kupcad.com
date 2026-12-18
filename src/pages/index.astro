@@ -3,6 +3,9 @@
 // project and its sites.
 import Layout from '../layouts/Layout.astro';
 
+/** Where commercial licensing and support questions go, for now */
+const CONTACT = 'leopard.not.a+kupcad@gmail.com';
+
 const LINKS = [
   { label: 'kupcad.org', note: 'The project, and the playground', href: 'https://kupcad.org/' },
   { label: 'Documentation', note: 'Guides and the reference', href: 'https://docs.kupcad.org/' },
@@ -21,7 +24,8 @@ const LINKS = [
     <h1>Coming soon</h1>
     <p class="lead">
       Commercial licences and support for KupCAD, the Ruby-inspired language for parametric CAD. Until this
-      page is ready, everything about KupCAD is at its open-source home.
+      page is ready, write to <a class="mail" href={`mailto:${CONTACT}`}>{CONTACT}</a>; everything else about
+      KupCAD is at its open-source home.
     </p>
     <ul>
       {
@@ -76,6 +80,15 @@ const LINKS = [
     color: var(--muted);
     font-size: 1.125rem;
     line-height: 1.6;
+  }
+  .lead a.mail {
+    display: inline;
+    padding: 0;
+    border: 0;
+    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
   }
   ul {
     margin: 0;
