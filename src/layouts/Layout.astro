@@ -1,23 +1,66 @@
+---
+// The page's document: its head (title, description, icon, what a shared link shows) and the
+// site's look, the KupCAD brand's colours in light and dark, as the system chooses.
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="KupCAD" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+  </head>
+  <body>
+    <slot />
+  </body>
 </html>
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+<style is:global>
+  /* The brand's colours (@kupcad/ui's --kc-* tokens, as kupcad.org and the docs use them):
+     gainsboro and brand black, orange as the one accent */
+  :root {
+    --paper: light-dark(#e3e7eb, #111111);
+    --ink: light-dark(#1a1b1c, #e3e7eb);
+    --muted: light-dark(#5a5d65, #9a9da3);
+    --line: light-dark(#c4cad1, #333436);
+    --accent: #ff5f14;
+    --accent-fg: #1a1b1c;
+    --accent-text: light-dark(#c5480d, #ff6a24);
+    --kc-icon-bg: light-dark(#e0501c, #ff5f14);
+    --kc-icon-fg: light-dark(#f1efe8, #1a1b1c);
+    color-scheme: light dark;
+  }
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
 </style>

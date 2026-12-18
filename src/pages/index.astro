@@ -1,11 +1,126 @@
 ---
-import Welcome from '../components/Welcome.astro';
+// kupcad.com: the commercial side of KupCAD, coming soon; until then, the way to the open-source
+// project and its sites.
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const LINKS = [
+  { label: 'kupcad.org', note: 'The project, and the playground', href: 'https://kupcad.org/' },
+  { label: 'Documentation', note: 'Guides and the reference', href: 'https://docs.kupcad.org/' },
+  { label: 'IDE', note: 'KupCAD in your browser', href: 'https://kupcad.dev/' },
+  { label: 'GitHub', note: 'The source, and every release', href: 'https://github.com/kupcad' },
+];
 ---
 
-<Layout>
-	<Welcome />
+<Layout
+  title="KupCAD · Coming soon"
+  description="KupCAD for teams and businesses: commercial licensing and support, coming soon. KupCAD is a Ruby-inspired language for parametric CAD."
+>
+  <main>
+    <svg class="icon" viewBox="0 0 660 660" aria-hidden="true"><use href="/icon.svg#kc-icon"></use></svg>
+    <p class="eyebrow">KupCAD for business</p>
+    <h1>Coming soon</h1>
+    <p class="lead">
+      Commercial licences and support for KupCAD, the Ruby-inspired language for parametric CAD. Until this
+      page is ready, everything about KupCAD is at its open-source home.
+    </p>
+    <ul>
+      {
+        LINKS.map(({ label, note, href }) => (
+          <li>
+            <a href={href}>
+              <span class="label">{label}</span>
+              <span class="note">{note}</span>
+              <span class="arrow" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+  <footer>© {new Date().getFullYear()} KupCAD</footer>
 </Layout>
+
+<style>
+  main {
+    box-sizing: border-box;
+    max-width: 40rem;
+    min-height: calc(100dvh - 4rem);
+    margin: 0 auto;
+    padding: 4rem 1rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .icon {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 0.75rem;
+  }
+  .eyebrow {
+    margin: 2rem 0 0;
+    color: var(--accent-text);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0.5rem 0 1rem;
+    font-size: clamp(2.5rem, 8vw, 4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .lead {
+    margin: 0 0 2.5rem;
+    color: var(--muted);
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+  a {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    padding: 1rem 0.25rem;
+    border-bottom: 1px solid var(--line);
+    color: inherit;
+    text-decoration: none;
+  }
+  .label {
+    font-weight: 600;
+    min-width: 9rem;
+  }
+  .note {
+    flex: 1;
+    color: var(--muted);
+  }
+  .arrow {
+    color: var(--accent-text);
+    transition: transform 0.15s;
+  }
+  a:hover .label {
+    color: var(--accent-text);
+  }
+  a:hover .arrow {
+    transform: translateX(0.25rem);
+  }
+  footer {
+    padding: 1.5rem 1rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .arrow {
+      transition: none;
+    }
+  }
+</style>
