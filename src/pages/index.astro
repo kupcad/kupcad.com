@@ -39,14 +39,13 @@ const LINKS = [
       }
     </ul>
   </main>
-  <footer>© {new Date().getFullYear()} KupCAD</footer>
 </Layout>
 
 <style>
   main {
     box-sizing: border-box;
     max-width: 40rem;
-    min-height: calc(100dvh - 4rem);
+    min-height: 100dvh;
     margin: 0 auto;
     padding: 4rem 1rem 2rem;
     display: flex;
@@ -111,12 +110,6 @@ const LINKS = [
   }
   a:hover .arrow {
     transform: translateX(0.25rem);
-  }
-  footer {
-    padding: 1.5rem 1rem;
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.875rem;
   }
   @media (prefers-reduced-motion: reduce) {
     .arrow {
